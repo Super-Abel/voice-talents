@@ -60,7 +60,7 @@ export default function TermsPage() {
       <LegalSection title="3. Votes payants">
         <p>
           Le vote du public est ouvert uniquement sur le site officiel, pendant
-          la première phase et la demi-finale. Chaque vote est payant :
+          les prestations libres. Chaque vote est payant :
         </p>
         <Suspense
           fallback={

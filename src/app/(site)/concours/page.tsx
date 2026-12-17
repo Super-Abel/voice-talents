@@ -6,6 +6,7 @@ import { Reveal } from "@/components/site/motion/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import {
   castingDateLabel,
+  eventDateLabel,
   registrationWindowSentence,
 } from "@/features/settings/domain/date-labels";
 import type { SiteSettings } from "@/features/settings/domain/site-settings";
@@ -24,28 +25,26 @@ const ANCHORS = [
   { href: "#reglement", label: "Règlement" },
 ];
 
-const PHASES = [
-  {
-    title: "Première phase",
-    dates: "12 – 27 décembre 2026",
-    text: "Prestations libres : 4 émissions de 10 candidats, à l'issue desquelles 24 candidats sont qualifiés.",
-  },
-  {
-    title: "Battles",
-    dates: "3 – 9 janvier 2027",
-    text: "12 duels sur des titres imposés : les 12 vainqueurs accèdent à la demi-finale.",
-  },
-  {
-    title: "Demi-finale",
-    dates: "17 janvier 2027",
-    text: "Les 12 demi-finalistes se disputent les 6 places de finaliste.",
-  },
-  {
-    title: "Grande finale",
-    dates: "30 janvier 2027",
-    text: "Les 6 finalistes se rencontrent sur une dernière émission : le jury désigne la voix de l'édition.",
-  },
-];
+/** Les dates de la première phase sont les quatre émissions du promoteur : lues dans les réglages. */
+function phases(settings: SiteSettings) {
+  return [
+    {
+      title: "Première phase · prestations libres",
+      dates: `${eventDateLabel(settings.first_episode_at)} → ${eventDateLabel(settings.fourth_episode_at)}`,
+      text: "Quatre émissions pour 22 candidats : dix sont éliminés, douze poursuivent.",
+    },
+    {
+      title: "Les battles",
+      dates: "17 janvier 2027",
+      text: "Duels sur des titres imposés : six candidats quittent la compétition, six restent.",
+    },
+    {
+      title: "Grande finale",
+      dates: "30 janvier 2027",
+      text: "Les six finalistes se rencontrent sur une dernière émission : le jury désigne la voix de l'édition.",
+    },
+  ];
+}
 
 const VOTE_WEIGHTS = [
   {
@@ -55,12 +54,11 @@ const VOTE_WEIGHTS = [
     publicShare: 60,
   },
   { phase: "Battles", public: "—", jury: "100 %", publicShare: 0 },
-  { phase: "Demi-finale", public: "60 %", jury: "40 %", publicShare: 60 },
   { phase: "Grande finale", public: "—", jury: "100 %", publicShare: 0 },
 ];
 
 const VOTE_NOTES = [
-  "Le vote du public a lieu uniquement sur le site officiel, pendant la première phase et la demi-finale.",
+  "Le vote du public a lieu uniquement sur le site officiel, pendant les prestations libres.",
   "Score final : 60 % pour la part du public, 40 % pour la note du jury.",
   "Les égalités sont départagées par la note du jury, puis par le nombre de votes.",
 ];
@@ -71,7 +69,7 @@ function rules(settings: SiteSettings): string[] {
     "L'inscription est gratuite et limitée à un seul dossier par personne : le téléphone et l'adresse e-mail doivent être uniques.",
     `Les inscriptions sont ouvertes ${registrationWindowSentence(settings)} (heure de Douala) ; aucune inscription hors délai n'est acceptée.`,
     "Les informations fournies doivent être exactes : toute fausse déclaration entraîne l'exclusion du candidat.",
-    `Le casting en ligne se tient le ${castingDateLabel(settings.casting_date)} ; 40 candidats sont retenus.`,
+    `Le casting en ligne se tient le ${castingDateLabel(settings.casting_date)} ; 22 candidats sont retenus.`,
     "La vidéo de prestation déposée à l'inscription dure de 15 à 30 secondes et pèse 40 Mo maximum ; une vidéo hors ces limites n'est pas acceptée.",
     "Chaque candidat respecte le calendrier et les consignes de l'organisation.",
     "Les décisions du jury sont souveraines.",
@@ -80,7 +78,8 @@ function rules(settings: SiteSettings): string[] {
   ];
 }
 
-export default function ContestPage() {
+export default async function ContestPage() {
+  const settings = await getCachedSettings();
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <p className="vt-chip">Édition spéciale Douala 2026</p>
@@ -91,9 +90,9 @@ export default function ContestPage() {
       />
       <span className="vt-rule mt-5 block w-40" aria-hidden="true" />
       <p className="mt-5 text-muted">
-        Voice Talent – Édition spéciale Douala suit 40 candidats de 18 à 35 ans,
-        de la première émission de décembre 2026 à la grande finale du 30
-        janvier 2027.
+        Voice Talent – Édition spéciale Douala suit 22 candidats de 18 à 35 ans,
+        de la première émission du {eventDateLabel(settings.first_episode_at)} à
+        la grande finale du 30 janvier 2027.
       </p>
 
       <nav aria-label="Sommaire" className="mt-8 flex flex-wrap gap-2">
@@ -110,11 +109,11 @@ export default function ContestPage() {
 
       <div className="mt-12 space-y-16">
         <section id="phases" className="vt-scene scroll-mt-24">
-          <SectionHeading intro="Quatre étapes, autant de rendez-vous avec le public.">
+          <SectionHeading intro="Trois phases, six émissions, un gagnant.">
             Les phases
           </SectionHeading>
           <ul className="grid gap-4 sm:grid-cols-2">
-            {PHASES.map((phase, index) => (
+            {phases(settings).map((phase, index) => (
               <li key={phase.title} className="h-full">
                 <Reveal delay={index * 90} y={22} className="h-full">
                   <article className="vt-panel relative h-full p-5">

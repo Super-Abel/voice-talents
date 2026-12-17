@@ -14,6 +14,7 @@ import { Ticker } from "@/components/site/motion/ticker";
 import { SectionHeading } from "@/components/site/section-heading";
 import {
   castingDateLabel,
+  episodeLabel,
   eventDateLabel,
   eventMonthDayLabel,
   registrationWindowLabel,
@@ -25,7 +26,7 @@ import { formatDate } from "@/lib/time";
 export const metadata: Metadata = {
   title: "Accueil",
   description:
-    "Voice Talent – Édition spéciale Douala : la compétition qui révèle les nouvelles voix du Cameroun. 40 candidats de 18 à 35 ans, de décembre 2026 à janvier 2027.",
+    "Voice Talent – Édition spéciale Douala : la compétition qui révèle les nouvelles voix du Cameroun. 22 candidats de 18 à 35 ans, six émissions, de décembre 2026 à janvier 2027.",
 };
 
 function tickerItems(settings: SiteSettings): string[] {
@@ -41,9 +42,9 @@ function tickerItems(settings: SiteSettings): string[] {
 }
 
 const HERO_STATS = [
-  { value: "40", label: "Candidats" },
+  { value: "22", label: "Candidats" },
   { value: "18 → 35", label: "Ans" },
-  { value: "8", label: "Émissions" },
+  { value: "6", label: "Émissions" },
   { value: "500 000", label: "FCFA à gagner" },
 ] as const;
 
@@ -63,40 +64,35 @@ function heroDateRows(settings: SiteSettings) {
   ];
 }
 
-const PHASES = [
-  {
-    n: "01",
-    title: "Prestations libres",
-    dates: "12 → 27 déc. 2026",
-    text: "40 candidats répartis en quatre émissions de 10. Chacun interprète la chanson de son choix.",
-    outcome: "24 qualifiés",
-    split: "Public 60 % · Jury 40 %",
-  },
-  {
-    n: "02",
-    title: "Les battles",
-    dates: "3 → 9 janv. 2027",
-    text: "12 duels sur un titre imposé par la direction artistique, répartis sur deux émissions.",
-    outcome: "12 qualifiés",
-    split: "Jury 100 %",
-  },
-  {
-    n: "03",
-    title: "La demi-finale",
-    dates: "17 janv. 2027",
-    text: "Les 12 demi-finalistes reprennent un titre imposé. Seules six voix décrochent leur place en finale.",
-    outcome: "6 finalistes",
-    split: "Public 60 % · Jury 40 %",
-  },
-  {
-    n: "04",
-    title: "La grande finale",
-    dates: "30 janv. 2027",
-    text: "Les six finalistes s'affrontent une dernière fois : le jury désigne la voix de l'édition.",
-    outcome: "1 grand gagnant",
-    split: "Jury 100 %",
-  },
-] as const;
+/** Les quatre émissions de la première phase portent ses dates : elles se lisent dans les réglages. */
+function phases(settings: SiteSettings) {
+  return [
+    {
+      n: "01",
+      title: "Prestations libres",
+      dates: `${eventDateLabel(settings.first_episode_at)} → ${eventDateLabel(settings.fourth_episode_at)}`,
+      text: "22 candidats sur quatre émissions. Chacun interprète la chanson de son choix, dix candidats sont éliminés.",
+      outcome: "12 qualifiés",
+      split: "Public 60 % · Jury 40 %",
+    },
+    {
+      n: "02",
+      title: "Les battles",
+      dates: "17 janv. 2027",
+      text: "Duels sur un titre imposé par la direction artistique : six candidats quittent la compétition.",
+      outcome: "6 finalistes",
+      split: "Jury 100 %",
+    },
+    {
+      n: "03",
+      title: "La grande finale",
+      dates: "30 janv. 2027",
+      text: "Les six finalistes s'affrontent une dernière fois : le jury désigne la voix de l'édition.",
+      outcome: "1 grand gagnant",
+      split: "Jury 100 %",
+    },
+  ];
+}
 
 function steps(settings: SiteSettings) {
   return [
@@ -110,7 +106,7 @@ function steps(settings: SiteSettings) {
       n: "02",
       title: "Casting en ligne",
       period: castingDateLabel(settings.casting_date),
-      text: "Le jury visionne les prestations et retient 40 candidats.",
+      text: "Le jury visionne les prestations et retient 22 candidats.",
     },
     {
       n: "03",
@@ -135,18 +131,29 @@ function schedule(settings: SiteSettings) {
       period: formatDate(settings.launch_ceremony_at),
       title: "Cérémonie de lancement et ouverture de la billetterie",
     },
-    { period: "12 – 27 décembre 2026", title: "Première phase · 4 émissions" },
-    { period: "3 – 9 janvier 2027", title: "Battles · 2 émissions" },
-    { period: "17 janvier 2027", title: "Demi-finale" },
+    {
+      period: episodeLabel(settings.first_episode_at),
+      title: "Émission 1 · prestations libres",
+    },
+    {
+      period: episodeLabel(settings.second_episode_at),
+      title: "Émission 2 · prestations libres",
+    },
+    {
+      period: episodeLabel(settings.third_episode_at),
+      title: "Émission 3 · prestations libres",
+    },
+    {
+      period: episodeLabel(settings.fourth_episode_at),
+      title: "Émission 4 · prestations libres",
+    },
+    { period: "17 janvier 2027", title: "Battles" },
     { period: "30 janvier 2027", title: "Grande finale" },
   ];
 }
-
 const TICKETS = [
   { event: "Première phase", category: "Standard", price: 1000 },
   { event: "Battles", category: "Standard", price: 1000 },
-  { event: "Demi-finale", category: "Standard", price: 2000 },
-  { event: "Demi-finale", category: "VIP", price: 5000 },
   { event: "Grande finale", category: "Standard", price: 3000 },
   { event: "Grande finale", category: "VIP", price: 5000 },
   { event: "Grande finale", category: "VIP Premium", price: 10000 },
@@ -162,7 +169,7 @@ function juryCards(settings: SiteSettings) {
     {
       role: "Coach",
       title: "Un accompagnement",
-      text: "Un coach suit les 40 candidats retenus, du premier plateau jusqu'à la grande finale.",
+      text: "Un coach suit les 22 candidats retenus, du premier plateau jusqu'à la grande finale.",
     },
     {
       role: "Bientôt",
@@ -232,15 +239,15 @@ function HeroSection() {
             <KineticTitle
               lines={["Voice", "Talent"]}
               accentLine={1}
-              scramble="40 voix · une scène"
+              scramble="22 voix · une scène"
               className="text-[clamp(3.4rem,15vw,8.5rem)]"
             />
           </div>
 
           <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">
-            L'édition spéciale révèle les nouvelles voix du Cameroun : 40
-            candidats de 18 à 35 ans, huit émissions, une seule scène pour
-            passer de l'anonymat aux projecteurs.
+            L'édition spéciale révèle les nouvelles voix du Cameroun : 22
+            candidats de 18 à 35 ans, six émissions, une seule scène pour passer
+            de l'anonymat aux projecteurs.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -365,13 +372,26 @@ async function HeroCountdown() {
           at: settings.first_episode_at,
           label: "Première émission dans",
         },
+        {
+          at: settings.second_episode_at,
+          label: "Deuxième émission dans",
+        },
+        {
+          at: settings.third_episode_at,
+          label: "Troisième émission dans",
+        },
+        {
+          at: settings.fourth_episode_at,
+          label: "Quatrième émission dans",
+        },
       ]}
       endedLabel="La compétition est lancée !"
     />
   );
 }
 
-function PhasesSection() {
+async function PhasesSection() {
+  const settings = await getCachedSettings();
   return (
     <section
       id="phases"
@@ -379,12 +399,12 @@ function PhasesSection() {
     >
       <SectionHeading
         eyebrow="Le déroulé"
-        intro="Quatre temps, du plateau de décembre à la scène de la finale."
+        intro="Trois temps, du plateau de décembre à la scène de la finale."
       >
         Les phases
       </SectionHeading>
       <ol className="grid gap-4 sm:grid-cols-2">
-        {PHASES.map((phase, index) => (
+        {phases(settings).map((phase, index) => (
           <li key={phase.n} className="h-full">
             <Reveal delay={index * 90} className="card group h-full">
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -533,7 +553,7 @@ function VoteSection() {
     >
       <SectionHeading
         eyebrow="Le public décide"
-        intro="Les votes du public sont ouverts pendant la première phase et la demi-finale, exclusivement sur le site officiel."
+        intro="Les votes du public sont ouverts pendant les prestations libres, exclusivement sur le site officiel."
       >
         Voter et réserver sa place
       </SectionHeading>
@@ -693,9 +713,11 @@ const CALENDAR_SKELETON_ROWS = [
   "inscriptions",
   "casting",
   "lancement",
-  "phase-1",
+  "emission-1",
+  "emission-2",
+  "emission-3",
+  "emission-4",
   "battles",
-  "demi-finale",
   "finale",
 ] as const;
 

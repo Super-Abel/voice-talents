@@ -105,7 +105,7 @@ export function RegistrationGate({
           <span className="text-gradient-flame">closes</span>
         </h2>
         <p className="text-muted">
-          Merci pour votre enthousiasme ! Le casting retient 40 dossiers. Vous
+          Merci pour votre enthousiasme ! Le casting retient 22 dossiers. Vous
           êtes déjà inscrit(e) ?
         </p>
         <Link href="/suivre-mon-dossier" className="btn-ghost">

@@ -148,7 +148,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="10. Publication des données">
         <p>
-          Seuls la photo, le nom de scène et la présentation des 40 candidats
+          Seuls la photo, le nom de scène et la présentation des 22 candidats
           retenus sont rendus publics sur le site, pour permettre le vote du
           public. Les coordonnées complètes, la personne à contacter et les
           enregistrements non diffusés ne sont jamais publiés.

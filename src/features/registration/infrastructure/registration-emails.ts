@@ -49,8 +49,8 @@ const STATUS_MESSAGES: Record<string, { subject: string; body: string }> = {
     body: "Félicitations ! Vous êtes présélectionné(e) pour le casting en ligne. L'organisation vous contactera pour les modalités.",
   },
   selected: {
-    subject: "Vous faites partie des 40 candidats retenus !",
-    body: "Félicitations ! Vous faites partie des 40 candidats retenus pour Voice Talent – Édition spéciale Douala 2026.",
+    subject: "Vous faites partie des 22 candidats retenus !",
+    body: "Félicitations ! Vous faites partie des 22 candidats retenus pour Voice Talent – Édition spéciale Douala 2026.",
   },
   rejected: {
     subject: "Résultat de votre candidature",

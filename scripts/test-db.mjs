@@ -32,8 +32,8 @@ check(
   (await one("select count(*)::int n from ticket_categories")).n === 11,
 );
 check(
-  "22 paramètres",
-  (await one("select count(*)::int n from settings")).n === 22,
+  "25 paramètres",
+  (await one("select count(*)::int n from settings")).n === 25,
 );
 
 const cand = (i, phone, email) =>
