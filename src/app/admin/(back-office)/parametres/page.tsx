@@ -79,6 +79,27 @@ export default async function SettingsPage() {
             step={1}
             defaultValue={isoToDoualaLocal(settings.first_episode_at)}
           />
+          <Field
+            label="Deuxième émission"
+            name="second_episode_at"
+            type="datetime-local"
+            step={1}
+            defaultValue={isoToDoualaLocal(settings.second_episode_at)}
+          />
+          <Field
+            label="Troisième émission"
+            name="third_episode_at"
+            type="datetime-local"
+            step={1}
+            defaultValue={isoToDoualaLocal(settings.third_episode_at)}
+          />
+          <Field
+            label="Quatrième émission"
+            name="fourth_episode_at"
+            type="datetime-local"
+            step={1}
+            defaultValue={isoToDoualaLocal(settings.fourth_episode_at)}
+          />
         </Section>
 
         <Section title="Votes et classements">

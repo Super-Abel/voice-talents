@@ -20,6 +20,9 @@ const formSchema = z.object({
   casting_date: z.iso.date(),
   launch_ceremony_at: z.string(),
   first_episode_at: z.string(),
+  second_episode_at: z.string(),
+  third_episode_at: z.string(),
+  fourth_episode_at: z.string(),
   age_min: int(10, 99),
   age_max: int(10, 99),
   vote_price_xaf: int(1, 100_000),
@@ -56,14 +59,43 @@ export async function saveSettings(
   const closesAt = doualaLocalToIso(input.registration_closes_at);
   const launchAt = doualaLocalToIso(input.launch_ceremony_at);
   const firstEpisodeAt = doualaLocalToIso(input.first_episode_at);
-  if (!opensAt || !closesAt || !launchAt || !firstEpisodeAt)
+  const secondEpisodeAt = doualaLocalToIso(input.second_episode_at);
+  const thirdEpisodeAt = doualaLocalToIso(input.third_episode_at);
+  const fourthEpisodeAt = doualaLocalToIso(input.fourth_episode_at);
+  if (
+    !opensAt ||
+    !closesAt ||
+    !launchAt ||
+    !firstEpisodeAt ||
+    !secondEpisodeAt ||
+    !thirdEpisodeAt ||
+    !fourthEpisodeAt
+  )
     return { error: "Dates d'inscription ou d'émission invalides." };
   if (opensAt >= closesAt)
     return { error: "La clôture doit être postérieure à l'ouverture." };
-  if (launchAt >= firstEpisodeAt)
-    return {
-      error: "La première émission doit suivre la cérémonie de lancement.",
-    };
+  /* Une émission plus tôt que la précédente inverserait le compte à rebours :
+     le candidat courrait après une échéance déjà passée. */
+  const episodes = [
+    launchAt,
+    firstEpisodeAt,
+    secondEpisodeAt,
+    thirdEpisodeAt,
+    fourthEpisodeAt,
+  ];
+  const episodeNames = [
+    "la cérémonie de lancement",
+    "la première émission",
+    "la deuxième émission",
+    "la troisième émission",
+    "la quatrième émission",
+  ];
+  for (let index = 1; index < episodes.length; index += 1) {
+    if (episodes[index - 1] >= episodes[index])
+      return {
+        error: `L'événement « ${episodeNames[index]} » doit suivre « ${episodeNames[index - 1]} ».`,
+      };
+  }
   if (input.age_min > input.age_max)
     return { error: "L'âge minimum dépasse l'âge maximum." };
 
@@ -73,6 +105,9 @@ export async function saveSettings(
     casting_date: input.casting_date,
     launch_ceremony_at: launchAt,
     first_episode_at: firstEpisodeAt,
+    second_episode_at: secondEpisodeAt,
+    third_episode_at: thirdEpisodeAt,
+    fourth_episode_at: fourthEpisodeAt,
     age_min: input.age_min,
     age_max: input.age_max,
     vote_price_xaf: input.vote_price_xaf,

@@ -80,3 +80,8 @@ export function eventDateLabel(value: Date | string): string {
 export function eventMonthDayLabel(value: Date | string): string {
   return monthDayLong.format(new Date(value));
 }
+
+/** « 27 déc. 2026 à 15 h 00 » : une émission se donne avec son heure de Douala. */
+export function episodeLabel(value: Date | string): string {
+  return `${monthDayYear.format(new Date(value))} à ${clockLabel(value)}`;
+}

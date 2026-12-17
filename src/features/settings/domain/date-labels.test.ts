@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   castingDateLabel,
+  episodeLabel,
   eventDateLabel,
   eventMonthDayLabel,
   registrationWindowLabel,
@@ -69,5 +70,19 @@ describe("eventDateLabel", () => {
 describe("eventMonthDayLabel", () => {
   it("donne le jour et le mois long pour le bandeau défilant", () => {
     expect(eventMonthDayLabel("2026-12-12T18:00:00+01:00")).toBe("12 décembre");
+  });
+});
+
+describe("episodeLabel", () => {
+  it("donne le jour et l'heure de Douala d'une émission", () => {
+    expect(episodeLabel("2026-12-27T15:00:00+01:00")).toBe(
+      "27 déc. 2026 à 15 h 00",
+    );
+  });
+
+  it("ne décale ni le jour ni l'heure d'une écriture UTC", () => {
+    expect(episodeLabel("2027-01-06T17:00:00.000Z")).toBe(
+      "6 janv. 2027 à 18 h 00",
+    );
   });
 });
